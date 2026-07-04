@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  # 1. Frontend Layer
+  frontend:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    networks:
+      - app-network
+
+  # 2. API Layer
+  api:
+    image: node:18-alpine
+    command: sh -c "echo 'API Running' && sleep infinity"
+    ports:
+      - "5000:5000"
+    networks:
+      - app-network
+
+  # 3. Database Layer
+  database:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: "user"
+      POSTGRES_PASSWORD: "password"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  db-data:
